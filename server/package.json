@@ -1,0 +1,40 @@
+{
+  "name": "meterline-server",
+  "version": "0.1.0",
+  "description": "Meterline LLM Cost Optimizer API",
+  "main": "src/server.js",
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "dependencies": {
+    "@google/genai": "^3.11.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "dotenv": "^17.4.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "supertest": "^7.3.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "start": "node src/server.js",
+    "migrate": "node --env-file-if-exists=.env db/migrate.js",
+    "test": "vitest run",
+    "lint": "eslint ."
+  }
+}
