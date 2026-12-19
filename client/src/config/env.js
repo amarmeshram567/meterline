@@ -18,7 +18,7 @@ export class ClientConfigError extends Error {
 
 export function loadClientConfig(source = import.meta.env) {
   const parsed = envSchema.safeParse({
-    VITE_API_BASE_URL: source.VITE_API_BASE_URL || (source.DEV ? "http://localhost:5000/api" : undefined),
+    VITE_API_BASE_URL: source.VITE_API_BASE_URL || (source.DEV ? "https://meterline-psi.vercel.app/api" : undefined),
   });
   if (!parsed.success) {
     throw new ClientConfigError("The app is not configured: VITE_API_BASE_URL must be a valid URL.");
