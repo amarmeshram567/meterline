@@ -38,7 +38,7 @@ batch pricing, committed capacity or routing would cut the bill without breaking
 | AI | Google Gemini via `@google/genai` (server only) | Extraction only; never prices or savings |
 | Email | Resend HTTP API, plain text only | No markup in outgoing mail |
 | Images | `@resvg/resvg-js` renders the Open Graph PNG from SVG | No browser needed on the server |
-| Tests | Vitest, Supertest, Testing Library, jsdom | One test runner for both projects |
+| Tests | Vitest, Testing Library, jsdom | Client test suite; no server test runner |
 
 JavaScript is used throughout, not TypeScript. The reasoning is in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
@@ -133,11 +133,10 @@ Server variables are validated at startup. Error messages name the variables tha
 ## Tests
 
 ```bash
-cd server && npm test     # 117 tests; needs PostgreSQL and a *_test database
 cd client && npm test     # 49 tests; no database, no network
 ```
 
-The full list, with files and coverage, is in [`TESTS.md`](TESTS.md).
+Server tests are not currently runnable; server lint and syntax checks remain available. See [`TESTS.md`](TESTS.md).
 
 ## Checks
 
